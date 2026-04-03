@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Random Color Generator</title>
+
+    <style>
+      body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background-color:white;
+        font-family: Arial, sans-serif;
+        transition: background-color 0.3s;
+      }
+
+      .card {
+        background: #e6e6e6;
+        padding: 30px;
+        border-radius: 15px;
+        text-align: center;
+        width: 350px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      }
+
+      h2 {
+        margin-bottom: 20px;
+        color: #333;
+      }
+
+      .boxes {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        margin-bottom: 15px;
+      }
+
+      .box {
+        width: 60px;
+        height: 60px;
+        border-radius: 10px;
+        cursor: pointer;
+        box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+        transition: transform 0.2s;
+      }
+
+      .box:hover {
+        transform: scale(1.1);
+      }
+
+      .red {
+        background: red;
+      }
+      .blue {
+        background: blue;
+      }
+      .green {
+        background: green;
+      }
+      .orange {
+        background: orange;
+      }
+
+      p {
+        font-size: 14px;
+        color: #555;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="card">
+      <h2> 🎨 Random Color Generator</h2>
+
+      <div class="boxes">
+        <div class="box red" id="red"></div>
+        <div class="box blue" id="blue"></div>
+        <div class="box green" id="green"></div>
+        <div class="box orange" id="orange"></div>
+      </div>
+
+      <p><b>Note:</b>Click a box to change the background!</p>
+    </div>
+
+    <script>
+      let boxes = document.querySelectorAll(".box");
+
+      boxes.forEach(function (box) {
+        box.addEventListener("click", function () {
+          document.body.style.backgroundColor = box.id;
+        });
+      });
+    </script>
+  </body>
+</html>
